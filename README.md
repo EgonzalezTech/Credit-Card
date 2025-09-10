@@ -3,6 +3,8 @@
 An interactive and responsive **credit card checkout UI** built with **HTML, CSS, and JavaScript**.  
 This project simulates a modern online payment form with a **realistic credit card preview** that updates dynamically as the user enters their details.
 
+![alt text](image.png)
+
 ## ✨ Features
 
 - 🎨 **Realistic Credit Card Design** – Front and back card view with gradient backgrounds, chip, and logo.
