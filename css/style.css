@@ -1,0 +1,372 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body {
+  background: linear-gradient(50deg, #f3c680, hsla(179, 54%, 76%, 1));
+}
+
+/*--------------------
+Buttons
+--------------------*/
+.btn {
+  display: block;
+  background: hsl(86, 76%, 71%);
+  color: hsl(0, 0, 100);
+  text-decoration: none;
+  margin: 20px 0;
+  padding: 15px 15px;
+  border-radius: 5px;
+  position: relative;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: all 0.2s ease-in-out;
+  box-shadow: inset 0 3px 0 hsla(0, 0, 0, 0), 0 3px 3px hsla(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+
+.btn:hover::after {
+  background: hsla(0, 0, 0, 0.1);
+  box-shadow: inset 0 3px 0 hsla(0, 0, 0, 0.2);
+}
+
+/*--------------------
+Form
+--------------------*/
+.form fieldset {
+  border: none;
+  padding: 10px 0;
+  position: relative;
+  clear: both;
+}
+
+/* Alineación de expiration y CCV */
+.form .fieldset-expiration-ccv {
+  display: flex;
+  align-items: center; /* Alinea verticalmente los elementos */
+  gap: 10px;
+}
+
+.fieldset-expiration {
+  flex: 1;
+  display: flex; /* Para alinear los selectores de expiración */
+  gap: 12px; /* Espacio entre los selectores de mes y año */
+}
+
+.fieldset-expiration .select {
+  width: 84px; /* Mantiene el ancho fijo para los selectores */
+}
+
+.fieldset-ccv {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+/* Estilos para inputs y selects */
+input,
+.select,
+#card-ccv {
+  width: 100%;
+  height: 38px; /* Altura consistente */
+  color: hsl(0, 0, 20);
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none !important;
+  border: 1px solid hsla(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 4px hsla(0, 0, 0, 0.2);
+  margin: 0; /* Elimina márgenes adicionales */
+  box-sizing: border-box; /* Asegura que el padding no afecte el tamaño */
+}
+
+/* Ajuste específico para los selectores de expiración */
+.fieldset-expiration .select {
+  position: relative;
+}
+
+/* Asegurar que el select dentro de .select tenga el mismo estilo */
+.select select {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  color: hsl(0, 0, 20);
+}
+
+.select select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+}
+
+/* Flecha del select */
+.select::after {
+  content: '';
+  border-top: 8px solid #222;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  position: absolute;
+  z-index: 2;
+  top: 15px; /* Ajustado para centrar la flecha verticalmente */
+  right: 10px;
+  pointer-events: none;
+}
+
+/* Etiquetas */
+label {
+  display: block;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: hsla(0, 0, 0, 0.6);
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-family: Inconsolata;
+}
+
+.input-cart-number {
+  width: 82px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.input-cart-number:last-child {
+  margin-right: 0;
+}
+
+/* Submit button */
+button.btn {
+  width: 100%;
+  outline: none !important;
+  background: linear-gradient(180deg, #49a09b, #3d8291);
+  text-transform: uppercase;
+  font-weight: bold;
+  border: none;
+  box-shadow: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.btn:hover {
+  background: linear-gradient(180deg, #3d8291, #49a09b);
+}
+
+/*--------------------
+Checkout
+--------------------*/
+.checkout {
+  margin: 150px auto 30px;
+  position: relative;
+  width: 460px;
+  background: white;
+  border-radius: 15px;
+  padding: 160px 45px 30px;
+  box-shadow: 0 10px 40px hsla(0, 0, 0, 0.1);
+}
+
+/*--------------------
+Credit Card
+--------------------*/
+.credit-card-box {
+  perspective: 1000;
+  width: 400px;
+  height: 280px;
+  position: absolute;
+  top: -112px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.credit-card-box:hover .flip,
+.credit-card-box.hover .flip {
+  transform: rotateY(180deg);
+}
+
+.credit-card-box .flip {
+  transition: 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.credit-card-box .front,
+.credit-card-box .back {
+  width: 400px;
+  height: 250px;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  background: linear-gradient(135deg, #bd6772, #53223f);
+  position: absolute;
+  color: #fff;
+  font-family: Inconsolata;
+  top: 0;
+  left: 0;
+  text-shadow: 0 1px 1px hsla(0, 0, 0, 0.3);
+  box-shadow: 0 1px 6px hsla(0, 0, 0, 0.3);
+}
+
+.credit-card-box .front::before,
+.credit-card-box .back::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: url('http://cdn.flaticon.com/svg/44/44386.svg') no-repeat center;
+  background-size: cover;
+  opacity: 0.05;
+}
+
+.credit-card-box .front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.credit-card-box .back {
+  transform: rotateY(180deg);
+}
+
+.credit-card-box .logo {
+  position: absolute;
+  top: 9px;
+  right: 20px;
+  width: 60px;
+}
+
+.credit-card-box .logo svg {
+  width: 100%;
+  height: auto;
+  fill: #fff;
+}
+
+/* Chip */
+.credit-card-box .chip {
+  position: absolute;
+  width: 60px;
+  height: 45px;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(
+    135deg,
+    hsl(269, 54%, 87%) 0%,
+    hsl(200, 64%, 89%) 44%,
+    hsl(18, 55%, 94%) 100%
+  );
+  border-radius: 8px;
+}
+
+.credit-card-box .chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  border: 4px solid hsla(0, 0, 50, 0.1);
+  width: 80%;
+  height: 70%;
+  border-radius: 5px;
+}
+
+/* Logo dentro del chip */
+.chip img.card-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Card details */
+.credit-card-box .number {
+  position: absolute;
+  top: 103px;
+  left: 19px;
+  font-size: 38px;
+}
+
+.credit-card-box .card-holder,
+.credit-card-box .card-expiration-date {
+  position: absolute;
+  top: 180px;
+  left: 19px;
+  font-size: 22px;
+  text-transform: capitalize;
+}
+
+.credit-card-box .card-expiration-date {
+  text-align: right;
+  left: auto;
+  right: 20px;
+}
+
+.credit-card-box .strip {
+  background: linear-gradient(135deg, hsl(0, 0, 25%), hsl(0, 0, 10%));
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  top: 30px;
+  left: 0;
+}
+
+.credit-card-box .ccv {
+  height: 36px;
+  background: #fff;
+  width: 91%;
+  border-radius: 5px;
+  top: 110px;
+  left: 0;
+  right: 0;
+  position: absolute;
+  margin: 0 auto;
+  color: #000;
+  text-align: right;
+  padding: 10px;
+}
+
+.credit-card-box .ccv label {
+  margin: -25px 0 14px;
+  color: #fff;
+}
+
+/* Footer logo */
+.the-most {
+  position: fixed;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 50vw;
+  max-width: 200px;
+  padding: 10px;
+}
+
+.the-most img {
+  max-width: 100%;
+}
